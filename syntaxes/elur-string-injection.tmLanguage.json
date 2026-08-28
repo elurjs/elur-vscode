@@ -1,6 +1,6 @@
 {
     "fileTypes": [],
-    "scopeName": "inline.html.nixjs.string.injection",
+    "scopeName": "inline.html.elur.string.injection",
     "injectionSelector": "L:meta.embedded.block.html meta.tag",
     "patterns": [
         {
@@ -10,21 +10,21 @@
             "include": "source.js#template-substitution-element"
         },
         {
-            "include": "#nix-event-binding"
+            "include": "#elur-event-binding"
         },
         {
-            "include": "#nix-directive-attribute"
+            "include": "#elur-directive-attribute"
         }
     ],
     "repository": {
-        "nix-event-binding": {
+        "elur-event-binding": {
             "begin": "(^|\\s)(@)([a-zA-Z][a-zA-Z0-9:-]*)",
             "beginCaptures": {
                 "2": {
-                    "name": "punctuation.definition.event.nix"
+                    "name": "punctuation.definition.event.elur"
                 },
                 "3": {
-                    "name": "entity.other.attribute-name.event.base.nix"
+                    "name": "entity.other.attribute-name.event.base.elur"
                 }
             },
             "end": "(\\s*=)",
@@ -35,26 +35,26 @@
             },
             "patterns": [
                 {
-                    "include": "#nix-event-modifier"
+                    "include": "#elur-event-modifier"
                 }
             ]
         },
-        "nix-event-modifier": {
+        "elur-event-modifier": {
             "match": "(\\.)([a-zA-Z][a-zA-Z0-9-]*)",
             "captures": {
                 "1": {
-                    "name": "punctuation.separator.event-modifier.nix"
+                    "name": "punctuation.separator.event-modifier.elur"
                 },
                 "2": {
-                    "name": "entity.other.attribute-name.event.modifier.nix"
+                    "name": "entity.other.attribute-name.event.modifier.elur"
                 }
             }
         },
-        "nix-directive-attribute": {
+        "elur-directive-attribute": {
             "match": "(^|\\s)(ref|show|hide)(\\s*=)",
             "captures": {
                 "2": {
-                    "name": "entity.other.attribute-name.directive.nix"
+                    "name": "entity.other.attribute-name.directive.elur"
                 },
                 "3": {
                     "name": "punctuation.separator.key-value.html"

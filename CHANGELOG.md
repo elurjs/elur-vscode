@@ -11,14 +11,14 @@
 - `<pre>`, `<script>`, `<style>` → content preserved as-is
 - Multi-line expressions → preserved with relative indentation
 - Tags preserve original case (supports custom elements like `<MyComponent>`)
-- Updated LSP dependency to `@deijose/nix-js-language-server@^1.0.2`
+- Updated LSP dependency to `@elurjs/language-server@^1.0.2`
 
 ## 0.6.2 — Fix completion with nested template literals
 
 - Fixed: completion stopped working when a `html\`\`` template contained nested template literals inside `${...}` expressions (e.g. `style=${() => \`color: red\`}`)
 - The template detector now uses `findTemplateRegions` to correctly identify the outer `html` template region even when inner backticks are present
 - Removed `diagnosticProvider` capability that caused "Unhandled method textDocument/diagnostic" errors — the server uses push diagnostics (`sendDiagnostics`) which is the correct model
-- Updated LSP dependency to `@deijose/nix-js-language-server@^1.0.1`
+- Updated LSP dependency to `@elurjs/language-server@^1.0.1`
 
 ## 0.6.1 — Fix LSP transport (stdio)
 
@@ -28,14 +28,14 @@
 
 ## 0.6.0 — LSP Refactor (Thin Client)
 
-- **Breaking**: Extension is now a thin LSP client that launches `@deijose/nix-js-language-server`
+- **Breaking**: Extension is now a thin LSP client that launches `@elurjs/language-server`
 - All editor intelligence (diagnostics, completion, hover, code actions, formatting) now lives in the LSP server
 - Removed embedded logic: `formatter.js`, `event-modifiers.js`, `template-tags.js` (1,128 lines removed)
 - Removed `typescript-lit-html-plugin` dependency
-- Removed SVG grammar (`nixjs-svg.tmLanguage.json`) — `svg` is not a runtime tagged template
-- Removed dead grammar `nix-template.json`
+- Removed SVG grammar (`elur-svg.tmLanguage.json`) — `svg` is not a runtime tagged template
+- Removed dead grammar `elur-template.json`
 - Removed 31 `.vsix` files from repo
-- `nixjs.tags` default narrowed to `["html"]` (the only runtime tagged template)
+- `elur.tags` default narrowed to `["html"]` (the only runtime tagged template)
 - Extension size reduced from ~1,700 lines to ~95 lines
 - Same LSP server powers Neovim, Helix, Zed, Emacs, and CI (Prettier plugin)
 
@@ -51,11 +51,11 @@
 
 ## 0.3.2 — Hardening Pass (A1/A2/A3)
 
-- Added smoke test script against real docs file (`../nix-js-docs/src/main.ts`) via `npm run test:smoke`
+- Added smoke test script against real docs file (`../elur-docs/src/main.ts`) via `npm run test:smoke`
 - Added manual smoke execution checklist and evidence template (`tests/SMOKE_TESTS.md`)
 - Added stress grammar assertions using `tests/fixtures/stress-templates.ts` (200+ lines)
 - Added canonical modifier-order diagnostics + quick fix coverage in runtime tests
-- Added optional style-hint toggle in settings (`nixjs.diagnostics.enableStyleHints`)
+- Added optional style-hint toggle in settings (`elur.diagnostics.enableStyleHints`)
 
 ## 0.3.1 — Release Visibility Patch
 
@@ -75,33 +75,33 @@
 ## 0.2.10 — Directive Set Correction
 
 - Removed assumed non-official directives from editor tooling (`if`, `for`, `key`)
-- Kept and validated Nix directive set used in templates: `ref`, `show`, `hide`
+- Kept and validated Elur directive set used in templates: `ref`, `show`, `hide`
 - Updated fixtures and grammar tests to reflect real directive usage
 
 ## 0.2.9 — Tooling Completeness Update
 
 - Added fixture-driven grammar tests for dynamic arrow expressions, attribute injection, and SVG templates
 - Added runtime tests for configurable template tags utilities
-- Added dedicated `svg` tagged-template grammar (`inline.html.nixjs.svg`)
-- Added configurable template tags setting (`nixjs.tags`) with runtime autocomplete support
+- Added dedicated `svg` tagged-template grammar (`inline.html.elur.svg`)
+- Added configurable template tags setting (`elur.tags`) with runtime autocomplete support
 - Added TypeScript language service integration via `typescript-lit-html-plugin`
-- Added command `Nix.js: Inspect Template Scopes` to speed up grammar diagnostics
+- Added command `Elur: Inspect Template Scopes` to speed up grammar diagnostics
 
 ## 0.2.8 — Expression-Safe Attribute Highlighting
 
-- Added JavaScript template substitution fallback in all Nix grammars (`source.js#template-substitution-element`) to improve consistency in JS/TS projects
-- Tightened Nix attribute tokenization so `@event` and directive matches require valid HTML attribute shape (`name=`), reducing false positives inside dynamic expressions
+- Added JavaScript template substitution fallback in all Elur grammars (`source.js#template-substitution-element`) to improve consistency in JS/TS projects
+- Tightened Elur attribute tokenization so `@event` and directive matches require valid HTML attribute shape (`name=`), reducing false positives inside dynamic expressions
 - Improved parser isolation between HTML attribute highlighting and complex `${...}` function bodies
 
 ## 0.2.7 — Precision Attribute Injection Pass
 
-- Moved Nix-specific attribute highlighting (`@event`, `ref|show|if|for|key`) to a dedicated tag-level injection grammar
+- Moved Elur-specific attribute highlighting (`@event`, `ref|show|if|for|key`) to a dedicated tag-level injection grammar
 - Kept the main tagged-template grammar closer to lit-html baseline to reduce interference with complex `${...}` expressions
 - Improved stability in nested dynamic templates by limiting custom token rules to HTML tag contexts only
 
 ## 0.2.6 — Full Lit-Style Injection Architecture
 
-- Aligned Nix template grammar architecture with lit-html (main grammar plus string/style injection grammars)
+- Aligned Elur template grammar architecture with lit-html (main grammar plus string/style injection grammars)
 - Added dedicated interpolation injections for HTML tag and CSS property contexts using `source.ts#template-substitution-element`
 - Expanded grammar injection targets to include `source.js.jsx` and `text.html.basic` for better nested-template consistency
 - Improved embedded language mapping to keep HTML parsing stable across complex dynamic expressions
@@ -139,13 +139,13 @@
 
 ## 0.2.0 — VS Code Toolkit Phase 1
 
-- Rebranded extension as Nix.js VS Code Toolkit
+- Rebranded extension as Elur VS Code Toolkit
 - Improved grammar injection for `.ts`, `.tsx`, `.js`, and `.jsx`
 - Added event binding tokenization (`@click`, `@input`, ...)
 - Added directive attribute tokenization (`ref`, `show`, `if`, `for`, `key`)
 - Added context-aware autocomplete for event bindings and directives inside `html` tagged templates
-- Added snippets for common Nix patterns (component, effect cleanup, computed, router, store)
-- Added extension setting: `nixjs.completions.enableEventBindings`
+- Added snippets for common Elur patterns (component, effect cleanup, computed, router, store)
+- Added extension setting: `elur.completions.enableEventBindings`
 
 ## 0.1.0 — Initial Release
 

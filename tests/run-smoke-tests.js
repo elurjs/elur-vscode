@@ -23,13 +23,13 @@ async function run() {
     assert.ok(extContent.includes("LanguageClient"), "extension.js should use LanguageClient");
     assert.ok(extContent.includes("activate"), "extension.js should export activate");
     assert.ok(extContent.includes("deactivate"), "extension.js should export deactivate");
-    assert.ok(extContent.includes("nix-js-language-server"), "extension.js should reference the LSP server");
+    assert.ok(extContent.includes("@elurjs/language-server"), "extension.js should reference the LSP server");
     console.log("✓ extension.js structure correct");
 
     // 2. LSP server module resolves (from npm or bundled)
     let serverPath;
     try {
-        serverPath = require.resolve("@deijose/nix-js-language-server/dist/server.js");
+        serverPath = require.resolve("@elurjs/language-server/dist/server.js");
     } catch {
         serverPath = path.join(ROOT, "server", "server.js");
     }
@@ -49,14 +49,14 @@ async function run() {
     console.log(`✓ ${grammars.length} grammar(s) are valid JSON`);
 
     // 4. Snippets file is valid JSON
-    const snippetsPath = path.join(ROOT, "snippets", "nix-js.code-snippets");
+    const snippetsPath = path.join(ROOT, "snippets", "elur.code-snippets");
     const snippets = JSON.parse(fs.readFileSync(snippetsPath, "utf8"));
     assert.ok(Object.keys(snippets).length > 0, "Should have at least one snippet");
     console.log(`✓ Snippets file valid with ${Object.keys(snippets).length} snippet(s)`);
 
     // 5. package.json structure
     const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, "package.json"), "utf8"));
-    assert.ok(pkg.dependencies["@deijose/nix-js-language-server"], "Should depend on @deijose/nix-js-language-server");
+    assert.ok(pkg.dependencies["@elurjs/language-server"], "Should depend on @elurjs/language-server");
     assert.ok(pkg.dependencies["vscode-languageclient"], "Should depend on vscode-languageclient");
     assert.ok(pkg.dependencies["vscode-languageserver"], "Should depend on vscode-languageserver");
     assert.ok(pkg.dependencies["vscode-languageserver-textdocument"], "Should depend on vscode-languageserver-textdocument");
@@ -75,8 +75,8 @@ async function run() {
     assert.ok(!fs.existsSync(path.join(ROOT, "formatter.js")), "formatter.js should be deleted");
     assert.ok(!fs.existsSync(path.join(ROOT, "event-modifiers.js")), "event-modifiers.js should be deleted");
     assert.ok(!fs.existsSync(path.join(ROOT, "template-tags.js")), "template-tags.js should be deleted");
-    assert.ok(!fs.existsSync(path.join(ROOT, "syntaxes", "nix-template.json")), "nix-template.json should be deleted");
-    assert.ok(!fs.existsSync(path.join(ROOT, "syntaxes", "nixjs-svg.tmLanguage.json")), "nixjs-svg.tmLanguage.json should be deleted");
+    assert.ok(!fs.existsSync(path.join(ROOT, "syntaxes", "elur-template.json")), "elur-template.json should be deleted");
+    assert.ok(!fs.existsSync(path.join(ROOT, "syntaxes", "elur-svg.tmLanguage.json")), "elur-svg.tmLanguage.json should be deleted");
     console.log("✓ Old embedded logic files removed");
 
     console.log("\nAll smoke tests passed.");

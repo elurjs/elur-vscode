@@ -1,6 +1,6 @@
 {
     "fileTypes": [],
-    "scopeName": "inline.html.nixjs.style.injection",
+    "scopeName": "inline.html.elur.style.injection",
     "injectionSelector": "L:meta.embedded.block.html meta.property-value.css",
     "patterns": [
         {

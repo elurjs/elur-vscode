@@ -8,7 +8,7 @@ let client;
 
 function activate(context) {
     // -----------------------------------------------------------------------
-    // LSP client — launches @deijose/nix-js-language-server
+    // LSP client — launches @elurjs/language-server
     //
     // The server provides: diagnostics, completion, hover, code actions,
     // and document formatting. The extension is just a thin client that
@@ -17,13 +17,13 @@ function activate(context) {
     let serverModule;
     try {
         serverModule = require.resolve(
-            "@deijose/nix-js-language-server/dist/server.js"
+            "@elurjs/language-server/dist/server.js"
         );
-        console.log("[nix-js] LSP server resolved from npm:", serverModule);
+        console.log("[elur] LSP server resolved from npm:", serverModule);
     } catch {
         // Fallback: bundled server in extension directory
         serverModule = require.resolve("./server/server.js");
-        console.log("[nix-js] LSP server resolved from bundle:", serverModule);
+        console.log("[elur] LSP server resolved from bundle:", serverModule);
     }
 
     const serverOptions = {
@@ -47,13 +47,13 @@ function activate(context) {
             { scheme: "untitled", language: "typescriptreact" }
         ],
         synchronize: {
-            configurationSection: "nixjs"
+            configurationSection: "elur"
         }
     };
 
     client = new LanguageClient(
-        "nixjs",
-        "Nix.js Language Server",
+        "elur",
+        "Elur Language Server",
         serverOptions,
         clientOptions
     );
@@ -65,7 +65,7 @@ function activate(context) {
     // Commands
     // -----------------------------------------------------------------------
     context.subscriptions.push(
-        vscode.commands.registerCommand("nixjs.inspectScopes", async () => {
+        vscode.commands.registerCommand("elur.inspectScopes", async () => {
             const editor = vscode.window.activeTextEditor;
             if (!editor) {
                 vscode.window.showInformationMessage(
@@ -82,7 +82,7 @@ function activate(context) {
             }
         }),
 
-        vscode.commands.registerCommand("nixjs.formatTemplates", async () => {
+        vscode.commands.registerCommand("elur.formatTemplates", async () => {
             const editor = vscode.window.activeTextEditor;
             if (!editor) {
                 vscode.window.showInformationMessage(

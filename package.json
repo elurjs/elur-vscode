@@ -1,9 +1,9 @@
 {
-  "name": "vscode-nix-js",
-  "displayName": "Nix-js VS Code Toolkit",
-  "description": "Syntax highlighting for html` and raw(``) templates, event completions (@click, @input), diagnostics, quick fixes, formatting, and snippets for Nix.js.",
+  "name": "vscode-elur",
+  "displayName": "Elur VS Code Toolkit",
+  "description": "Syntax highlighting for html` and raw(``) templates, event completions (@click, @input), diagnostics, quick fixes, formatting, and snippets for Elur.",
   "version": "0.7.0",
-  "publisher": "DeijoseDevelop",
+  "publisher": "elurjs",
   "main": "./extension.js",
   "author": {
     "name": "Deiver Vasquez"
@@ -11,11 +11,11 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/DeijoseDevelop/nix-js-vscode"
+    "url": "https://github.com/elurjs/elur-vscode"
   },
-  "homepage": "https://nix-js.dev/",
+  "homepage": "https://elur.dev/",
   "bugs": {
-    "url": "https://github.com/DeijoseDevelop/nix-js-vscode/issues"
+    "url": "https://github.com/elurjs/elur-vscode/issues"
   },
   "engines": {
     "vscode": "^1.80.0"
@@ -28,12 +28,12 @@
   ],
   "scripts": {
     "test": "node ./tests/run-smoke-tests.js",
-    "bundle:server": "rm -rf server && mkdir -p server && cp -r ../nix-js-language-server/dist/* server/",
+    "bundle:server": "rm -rf server && mkdir -p server && cp -r ../elur-language-server/dist/* server/",
     "package": "npm run bundle:server && vsce package",
     "publish:marketplace": "npm run bundle:server && vsce publish"
   },
   "dependencies": {
-    "@deijose/nix-js-language-server": "^1.1.0",
+    "@elurjs/language-server": "^1.1.0",
     "vscode-languageclient": "^9.0.1",
     "vscode-languageserver": "^9.0.1",
     "vscode-languageserver-textdocument": "^1.0.11",
@@ -48,7 +48,7 @@
     "Formatters"
   ],
   "keywords": [
-    "nix-js",
+    "elur",
     "html",
     "tagged template",
     "template literal",
@@ -58,7 +58,7 @@
     "autocomplete",
     "event modifiers",
     "formatter",
-    "micro-framework",
+    "framework",
     "lsp",
     "language server"
   ],
@@ -78,8 +78,8 @@
           "source.tsx",
           "text.html.basic"
         ],
-        "scopeName": "inline.html.nixjs",
-        "path": "./syntaxes/nixjs.tmLanguage.json",
+        "scopeName": "inline.html.elur",
+        "path": "./syntaxes/elur.tmLanguage.json",
         "embeddedLanguages": {
           "meta.embedded.block.html": "html"
         }
@@ -93,8 +93,8 @@
           "source.tsx",
           "text.html.basic"
         ],
-        "scopeName": "inline.html.nixjs.string.injection",
-        "path": "./syntaxes/nixjs-string-injection.tmLanguage.json",
+        "scopeName": "inline.html.elur.string.injection",
+        "path": "./syntaxes/elur-string-injection.tmLanguage.json",
         "embeddedLanguages": {
           "meta.template.expression.ts": "typescript"
         }
@@ -108,8 +108,8 @@
           "source.tsx",
           "text.html.basic"
         ],
-        "scopeName": "inline.html.nixjs.style.injection",
-        "path": "./syntaxes/nixjs-style-injection.tmLanguage.json",
+        "scopeName": "inline.html.elur.style.injection",
+        "path": "./syntaxes/elur-style-injection.tmLanguage.json",
         "embeddedLanguages": {
           "meta.template.expression.ts": "typescript"
         }
@@ -118,83 +118,83 @@
     "snippets": [
       {
         "language": "javascript",
-        "path": "./snippets/nix-js.code-snippets"
+        "path": "./snippets/elur.code-snippets"
       },
       {
         "language": "typescript",
-        "path": "./snippets/nix-js.code-snippets"
+        "path": "./snippets/elur.code-snippets"
       },
       {
         "language": "javascriptreact",
-        "path": "./snippets/nix-js.code-snippets"
+        "path": "./snippets/elur.code-snippets"
       },
       {
         "language": "typescriptreact",
-        "path": "./snippets/nix-js.code-snippets"
+        "path": "./snippets/elur.code-snippets"
       }
     ],
     "commands": [
       {
-        "command": "nixjs.inspectScopes",
-        "title": "Nix.js: Inspect Template Scopes"
+        "command": "elur.inspectScopes",
+        "title": "Elur: Inspect Template Scopes"
       },
       {
-        "command": "nixjs.formatTemplates",
-        "title": "Nix.js: Format html`` Templates"
+        "command": "elur.formatTemplates",
+        "title": "Elur: Format html`` Templates"
       }
     ],
     "menus": {
       "commandPalette": [
         {
-          "command": "nixjs.inspectScopes",
+          "command": "elur.inspectScopes",
           "when": "editorTextFocus"
         },
         {
-          "command": "nixjs.formatTemplates",
+          "command": "elur.formatTemplates",
           "when": "editorTextFocus && resourceExtname =~ /\\.(js|ts|jsx|tsx)$/"
         }
       ]
     },
     "configuration": {
-      "title": "Nix.js Toolkit",
+      "title": "Elur Toolkit",
       "properties": {
-        "nixjs.tags": {
+        "elur.tags": {
           "type": "array",
           "default": [
             "html",
             "raw"
           ],
-          "description": "Template tag names where Nix autocomplete should be active (html`...` tagged templates and raw(`...`) function-wrapped templates).",
+          "description": "Template tag names where Elur autocomplete should be active (html`...` tagged templates and raw(`...`) function-wrapped templates).",
           "items": {
             "type": "string"
           }
         },
-        "nixjs.completions.enableEventBindings": {
+        "elur.completions.enableEventBindings": {
           "type": "boolean",
           "default": true,
           "description": "Enable @event completion items inside html tagged templates."
         },
-        "nixjs.completions.enableModifierSuggestions": {
+        "elur.completions.enableModifierSuggestions": {
           "type": "boolean",
           "default": true,
           "description": "Enable chained event modifier suggestions, e.g. @click.prevent or @keydown.enter."
         },
-        "nixjs.diagnostics.enable": {
+        "elur.diagnostics.enable": {
           "type": "boolean",
           "default": true,
           "description": "Enable diagnostics for invalid or conflicting event modifier combinations."
         },
-        "nixjs.diagnostics.enableStyleHints": {
+        "elur.diagnostics.enableStyleHints": {
           "type": "boolean",
           "default": true,
           "description": "Enable informational style hints, such as canonical modifier order suggestions."
         },
-        "nixjs.format.enable": {
+        "elur.format.enable": {
           "type": "boolean",
           "default": true,
-          "description": "Enable the Nix.js html`` template formatter."
+          "description": "Enable the Elur html`` template formatter."
         },
-        "nixjs.format.formatOnSave": {
+        "elur.format.formatOnSave": {
           "type": "boolean",
           "default": true,
           "description": "Automatically format html`` templates when saving a file, even if another formatter is set as default."
