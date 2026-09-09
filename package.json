@@ -3,7 +3,7 @@
   "displayName": "Elur VS Code Toolkit",
   "description": "Syntax highlighting for html` and raw(``) templates, event completions (@click, @input), diagnostics, quick fixes, formatting, and snippets for Elur.",
   "version": "0.7.0",
-  "publisher": "elurjs",
+  "publisher": "DeijoseDevelop",
   "main": "./extension.js",
   "author": {
     "name": "Deiver Vasquez"
@@ -36,8 +36,7 @@
     "@elurjs/language-server": "^1.1.0",
     "vscode-languageclient": "^9.0.1",
     "vscode-languageserver": "^9.0.1",
-    "vscode-languageserver-textdocument": "^1.0.11",
-    "vscode-uri": "^3.0.8"
+    "vscode-languageserver-textdocument": "^1.0.11"
   },
   "devDependencies": {
     "@vscode/vsce": "^3.2.2"
