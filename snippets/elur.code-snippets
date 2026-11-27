@@ -64,5 +64,62 @@
       ");"
     ],
     "description": "Create a store with actions"
+  },
+  "UI screen layout": {
+    "scope": "javascript,typescript,javascriptreact,typescriptreact",
+    "prefix": "ui:screen",
+    "body": [
+      "return ui`",
+      "  <column style=\\${{ gap: 12, padding: 20 }}>",
+      "    <text as=\"h1\">${1:Título}</text>",
+      "    ${2}<button @press=\\${${3:onPress}}><text>${4:Aceptar}</text></button>",
+      "  </column>",
+      "`;"
+    ],
+    "description": "Layout raíz ui`` column + text + button con @press (Elur Universal)"
+  },
+  "UI button with press": {
+    "scope": "javascript,typescript,javascriptreact,typescriptreact",
+    "prefix": "ui:button",
+    "body": [
+      "<button @press=\\${${1:onPress}} label=\"${2:Acción}\">",
+      "  <text>${2:Acción}</text>",
+      "</button>"
+    ],
+    "description": "Botón ui`` con @press y label accesible"
+  },
+  "UI text-input": {
+    "scope": "javascript,typescript,javascriptreact,typescriptreact",
+    "prefix": "ui:input",
+    "body": [
+      "<text-input placeholder=\"${1:Escribe aquí}\" value=\\${${2:text}} @input=\\${${3:onInput}} />"
+    ],
+    "description": "Campo de texto ui`` controlado con @input"
+  },
+  "UI style object": {
+    "scope": "javascript,typescript,javascriptreact,typescriptreact",
+    "prefix": "ui:style",
+    "body": [
+      "style=\\${{ gap: ${1:12}, justifyContent: \"${2:center}\" }}"
+    ],
+    "description": "Objeto style portable strict-flexbox"
+  },
+  "UI stateStyle": {
+    "scope": "javascript,typescript,javascriptreact,typescriptreact",
+    "prefix": "ui:statestyle",
+    "body": [
+      "stateStyle=\\${{ pressed: { ${1:backgroundColor}: \"${2:#333}\" }, disabled: { opacity: 0.5 } }}"
+    ],
+    "description": "stateStyle zero-bridge (pressed/disabled…) — ADR-0131"
+  },
+  "UI scroll-view": {
+    "scope": "javascript,typescript,javascriptreact,typescriptreact",
+    "prefix": "ui:scroll",
+    "body": [
+      "<scroll-view style=\\${{ flexGrow: 1 }}>",
+      "  ${1}",
+      "</scroll-view>"
+    ],
+    "description": "Viewport scrolleable ui``"
   }
 }

@@ -161,9 +161,10 @@
           "type": "array",
           "default": [
             "html",
-            "raw"
+            "raw",
+            "ui"
           ],
-          "description": "Template tag names where Elur autocomplete should be active (html`...` tagged templates and raw(`...`) function-wrapped templates).",
+          "description": "Template tag names where Elur autocomplete should be active (html`...` tagged templates, raw(`...`) function-wrapped templates, and ui`...` Elur Universal IR templates).",
           "items": {
             "type": "string"
           }
