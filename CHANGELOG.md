@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.8.1 — `accentColor` vocabulary
+
+- Style completion/hover/diagnostics now recognize `accentColor` (ADR-0225 — tints the native interactive control: slider/checkbox/switch)
+- Updated LSP dependency to `@elurjs/language-server@^1.3.1`
+
 ## 0.8.0 — Elur Universal `ui`` ` support
 
 - **`ui\`` ` IR templates**: the language server now understands Elur Universal `ui`` ` tagged templates end to end — element/prop/event/style completion, hover docs with per-platform capability matrix, diagnostics (unknown tags, invalid prop values, invalid events/modifiers, unknown style keys, stateStyle states) with quick-fixes, and formatting
