@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.8.0 — Elur Universal `ui`` ` support
+
+- **`ui\`` ` IR templates**: the language server now understands Elur Universal `ui`` ` tagged templates end to end — element/prop/event/style completion, hover docs with per-platform capability matrix, diagnostics (unknown tags, invalid prop values, invalid events/modifiers, unknown style keys, stateStyle states) with quick-fixes, and formatting
+- TextMate grammar highlights `ui`` ` regions (tags, `@events`, `${}` interpolations)
+- New snippets: `ui:screen`, `ui:button`, `ui:input`, `ui:style`, `ui:statestyle`, `ui:scroll`
+- `elur.tags` default now includes `"ui"`
+- Server: fixed documents opened during initialization never receiving diagnostics
+- Updated LSP dependency to `@elurjs/language-server@^1.3.0`
+
 ## 0.6.3 — Rewrite formatter (tree-based, JSX-style)
 
 - **Formatter rewritten**: uses a proper AST/tree instead of flat token stream
